@@ -3,6 +3,13 @@
   "collection": "@nestjs/schematics",
   "sourceRoot": "src",
   "compilerOptions": {
-    "deleteOutDir": true
+    "deleteOutDir": true,
+    "assets": [
+      {
+        "include": "../bin/sales_data_generated",
+        "watchAssets": true,
+        "outDir": "./dist/bin"
+      }
+    ]
   }
 }

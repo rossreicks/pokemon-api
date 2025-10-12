@@ -8,7 +8,7 @@ You have:
 - An example service that reads from a flat file in the bin directory.
 
 ## What to implement (core)
-- [ ] Add a new endpoint to return recent sales data using bin/sales_data_generated/{id}.json
+- [ ] Add a new endpoint to return recent sales data using bin/sales_data_generated/{id}.json. For example Squirtle has an id of 7. I want to get all the recent sales of all the rare cards for squirltle. All of those sales exist in a file called 7.json
 - [ ] Support filters:
       - `pokemonId`
       - `since` and `until` (ISO dates)
