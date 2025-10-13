@@ -18,6 +18,6 @@ You have:
 - [ ] Return shape:
 ```json
 {
-  "data": [{ "id": "...", "pokemonId": "...", "price": 123, "currency": "USD", "timestamp": "..." }],
+  "data": [{ "id": "...", "cardId": "...", "pokemonId": "...", "price": 123, "currency": "USD", "timestamp": "..." }],
   "page": { "offset": 0, "limit": 50, "total": 1234, "nextOffset": 50 }
 }
