@@ -1,5 +1,5 @@
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 import { faker } from '@faker-js/faker';
 
 function generateCardId() {
@@ -26,7 +26,7 @@ function generateSaleRecord() {
     card_id: generateCardId(),
     seller_username: faker.internet.email(),
     buyer_username: faker.internet.email(),
-    sale_price: parseFloat(faker.commerce.price({ min: 1, max: 10000, dec: 2 }))
+    sale_price: Number.parseFloat(faker.commerce.price({ min: 1, max: 10000, dec: 2 }))
   };
 }
 
@@ -36,6 +36,7 @@ function generatePokemonSalesData() {
   
   // Generate 1000 records for this Pokemon
   for (let i = 0; i < 1000; i++) {
+    // @ts-ignore
     salesData.push(generateSaleRecord());
   }
   
@@ -83,20 +84,20 @@ async function main() {
     const endTime = Date.now();
     const duration = ((endTime - startTime) / 1000).toFixed(2);
     
-    console.log(`\n✅ Successfully generated mock data!`);
-    console.log(`📁 Files saved to: ${outputDir}/`);
-    console.log(`📄 Total files created: 898 (1.json through 898.json)`);
-    console.log(`📈 Total records: ${898 * 1000} (898 Pokemon × 1000 records each)`);
-    console.log(`⏱️  Generation time: ${duration} seconds`);
+    console.log('\n✅ Successfully generated mock data!');
+    console.log('📁 Files saved to: ${outputDir}/');
+    console.log('📄 Total files created: 898 (1.json through 898.json)');
+    console.log('📈 Total records: ${898 * 1000} (898 Pokemon × 1000 records each)');
+    console.log('⏱️  Generation time: ${duration} seconds');
     
     // Calculate total directory size
     const files = fs.readdirSync(outputDir);
     let totalSize = 0;
-    files.forEach(file => {
+    for (const file of files) {
       const filePath = path.join(outputDir, file);
       const stats = fs.statSync(filePath);
       totalSize += stats.size;
-    });
+    }
     const totalSizeInMB = (totalSize / (1024 * 1024)).toFixed(2);
     console.log(`💾 Total directory size: ${totalSizeInMB} MB`);
     console.log(`📊 Average file size: ${(totalSize / files.length / 1024).toFixed(2)} KB`);
